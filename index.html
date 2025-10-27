@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Birthday Greeting for Aneek Bro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .vip-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .vip-header {
+            margin-bottom: 30px;
+        }
+
+        .vip-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .birthday-title {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff8a00, #e52e71, #9b59b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(255, 138, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .name-highlight {
+            font-size: 5rem;
+            background: linear-gradient(45deg, #00ffcc, #00ccff, #ff00cc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 204, 0.7);
+            display: block;
+            margin: 20px 0;
+            animation: glow 3s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        .name-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, #00ffcc, transparent);
+            border-radius: 5px;
+        }
+
+        .message {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin: 30px 0;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .celebration-btn {
+            background: linear-gradient(45deg, #ff0080, #ff8a00);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 0, 128, 0.4);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .celebration-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 0, 128, 0.6);
+        }
+
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.7;
+            animation: float 15s infinite linear;
+        }
+
+        .cake-container {
+            margin: 40px auto;
+            width: 200px;
+            height: 150px;
+            position: relative;
+        }
+
+        .cake {
+            position: relative;
+            width: 180px;
+            height: 100px;
+            margin: 0 auto;
+        }
+
+        .cake-base {
+            width: 180px;
+            height: 60px;
+            background: linear-gradient(to bottom, #8B4513, #A0522D, #8B4513);
+            border-radius: 10px 10px 0 0;
+            position: relative;
+        }
+
+        .cake-top {
+            width: 200px;
+            height: 40px;
+            background: linear-gradient(to bottom, #FFB6C1, #FF69B4, #FF1493);
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+        }
+
+        .candle {
+            width: 10px;
+            height: 40px;
+            background: linear-gradient(to bottom, #FFD700, #FFA500, #FF8C00);
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px 5px 0 0;
+        }
+
+        .flame {
+            width: 15px;
+            height: 25px;
+            background: linear-gradient(to bottom, #FFFF00, #FF4500);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 0.5s infinite alternate;
+            box-shadow: 0 0 10px #FF4500, 0 0 20px #FF4500;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 20px rgba(0, 255, 204, 0.7); }
+            100% { text-shadow: 0 0 30px rgba(0, 255, 204, 0.9), 0 0 40px rgba(0, 255, 204, 0.6); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1) translateY(-2px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .birthday-title {
+                font-size: 2.5rem;
+            }
+            .name-highlight {
+                font-size: 3rem;
+            }
+            .message {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="vip-card">
+            <div class="vip-header">
+                <div class="vip-badge">VIP BIRTHDAY EDITION</div>
+                <h1 class="birthday-title">HAPPY BIRTHDAY</h1>
+                <span class="name-highlight">ANEEK BRO</span>
+            </div>
+            
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="cake-base"></div>
+                    <div class="cake-top"></div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="message">
+                जन्मदिन की ये खास घड़ी मुबारक हो,  <br>
+खुशियों की ये सौगात मुबारक हो।  <br>
+तू रहे सदा खुश, यही दुआ है मेरी, <br> 
+दोस्ती की ये हमारी बात मुबारक हो।
+            </p>
+            
+            <button class="celebration-btn" id="celebrateBtn">START CELEBRATION</button>
+            
+            <div class="social-icons">
+                <div class="social-icon">🎁</div>
+                <div class="social-icon">🎉</div>
+                <div class="social-icon">🎂</div>
+                <div class="social-icon">🥳</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="fireworks-container" id="fireworks"></div>
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const celebrateBtn = document.getElementById('celebrateBtn');
+            const fireworksContainer = document.getElementById('fireworks');
+            const floatingElementsContainer = document.getElementById('floatingElements');
+            
+            // Create floating elements
+            const symbols = ['🎈', '🎁', '⭐', '🎊', '🎉', '🥳', '🍰', '✨'];
+            for (let i = 0; i < 20; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.animationDelay = Math.random() * 15 + 's';
+                element.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+                floatingElementsContainer.appendChild(element);
+            }
+            
+            // Celebration function
+            function startCelebration() {
+                // Add confetti effect
+                createConfetti();
+                
+                // Play birthday music (simulated)
+                playBirthdayTune();
+                
+                // Animate the cake
+                animateCake();
+                
+                // Change button text
+                celebrateBtn.textContent = 'CELEBRATING! 🎉';
+                celebrateBtn.disabled = true;
+                
+                // Create fireworks
+                createFireworks();
+                
+                // Add more floating elements
+                addMoreFloatingElements();
+            }
+            
+            function createConfetti() {
+                const confettiCount = 200;
+                const confettiContainer = document.createElement('div');
+                confettiContainer.style.position = 'fixed';
+                confettiContainer.style.top = '0';
+                confettiContainer.style.left = '0';
+                confettiContainer.style.width = '100%';
+                confettiContainer.style.height = '100%';
+                confettiContainer.style.pointerEvents = 'none';
+                confettiContainer.style.zIndex = '1000';
+                document.body.appendChild(confettiContainer);
+                
+                for (let i = 0; i < confettiCount; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'absolute';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = getRandomColor();
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.top = '-10px';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s linear forwards`;
+                    confettiContainer.appendChild(confetti);
+                }
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    document.body.removeChild(confettiContainer);
+                }, 5000);
+            }
+            
+            function getRandomColor() {
+                const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff8a00', '#e52e71'];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            function playBirthdayTune() {
+                // In a real implementation, you would play audio here
+                console.log("🎵 Happy Birthday tune playing! 🎵");
+                
+                // Visual feedback for music
+                const musicNote = document.createElement('div');
+                musicNote.textContent = '🎵';
+                musicNote.style.position = 'fixed';
+                musicNote.style.bottom = '20px';
+                musicNote.style.right = '20px';
+                musicNote.style.fontSize = '2rem';
+                musicNote.style.animation = 'pulse 1s infinite';
+                document.body.appendChild(musicNote);
+                
+                setTimeout(() => {
+                    document.body.removeChild(musicNote);
+                }, 5000);
+            }
+            
+            function animateCake() {
+                const cake = document.querySelector('.cake');
+                const flame = document.querySelector('.flame');
+                
+                cake.style.animation = 'pulse 0.5s 5';
+                flame.style.animation = 'flicker 0.2s infinite alternate';
+                
+                // Make the flame grow
+                setTimeout(() => {
+                    flame.style.transform = 'translateX(-50%) scale(1.5)';
+                    flame.style.boxShadow = '0 0 20px #FF4500, 0 0 40px #FF4500';
+                }, 1000);
+                
+                // Reset after animation
+                setTimeout(() => {
+                    cake.style.animation = '';
+                    flame.style.animation = 'flicker 0.5s infinite alternate';
+                    flame.style.transform = 'translateX(-50%) scale(1)';
+                    flame.style.boxShadow = '0 0 10px #FF4500, 0 0 20px #FF4500';
+                }, 3000);
+            }
+            
+            function createFireworks() {
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        createFirework();
+                    }, i * 500);
+                }
+            }
+            
+            function createFirework() {
+                const firework = document.createElement('div');
+                firework.style.position = 'absolute';
+                firework.style.left = Math.random() * 100 + 'vw';
+                firework.style.top = Math.random() * 50 + 'vh';
+                firework.style.width = '5px';
+                firework.style.height = '5px';
+                firework.style.borderRadius = '50%';
+                firework.style.backgroundColor = getRandomColor();
+                firework.style.boxShadow = `0 0 10px ${getRandomColor()}`;
+                firework.style.animation = `fireworkExplode 1s forwards`;
+                fireworksContainer.appendChild(firework);
+                
+                setTimeout(() => {
+                    fireworksContainer.removeChild(firework);
+                }, 1000);
+            }
+            
+            function addMoreFloatingElements() {
+                const symbols = ['🎈', '🎁', '⭐', '🎊', '🎉', '🥳', '🍰', '✨'];
+                for (let i = 0; i < 10; i++) {
+                    const element = document.createElement('div');
+                    element.className = 'floating-element';
+                    element.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    element.style.left = Math.random() * 100 + 'vw';
+                    element.style.animationDelay = '0s';
+                    element.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+                    floatingElementsContainer.appendChild(element);
+                    
+                    setTimeout(() => {
+                        if (floatingElementsContainer.contains(element)) {
+                            floatingElementsContainer.removeChild(element);
+                        }
+                    }, 15000);
+                }
+            }
+            
+            // Add CSS for confetti and fireworks animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes confettiFall {
+                    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+                }
+                
+                @keyframes fireworkExplode {
+                    0% { transform: scale(1); opacity: 1; }
+                    50% { transform: scale(10); opacity: 0.7; }
+                    100% { transform: scale(15); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Event listener for the celebration button
+            celebrateBtn.addEventListener('click', startCelebration);
+            
+            // Auto-start celebration after 3 seconds
+            setTimeout(() => {
+                if (!celebrateBtn.disabled) {
+                    startCelebration();
+                }
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
